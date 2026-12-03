@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bartosz Michał Radomski</title>
+<meta name="description" content="Bartosz Michał Radomski, philosopher of cognitive science working on adaptivity, enactivism and the free-energy principle. University of Bayreuth.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE formal, quiet, academic; a personal page that reads like a well-set journal page
+   IDEA the offprint of a philosophy-of-cognition article: one reading column, figures breaking out, notes in the margin
+   PICTURE a line drawing of membranes (organism boundaries) bending along a gradient; one in ultramarine is the adaptive one
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 display + Inter text
+   LAYOUT name and summary across the top, figure full width beneath; phone: name, figure, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#5d5f6b,#9a9cb0);--rule:light-dark(#dcdde3,#262838);--acc:light-dark(#1d2bd8,#8d97ff);--pan:light-dark(#f3f4f8,#151728);--todo:light-dark(#fff3c4,#3a3212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.todo{background:var(--todo);padding:0 4px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-height:56px}
+nav .me{font-family:Spectral,Georgia,serif;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:var(--mut);text-decoration:none;font-size:14.5px;padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">B. M. Radomski</a>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#talks">Talks</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.hero .lede{font-size:18px;max-width:38em;margin:18px 0 0}
+.hero .side{font-size:15px;color:var(--mut);border-left:1px solid var(--rule);padding-left:20px}
+.hero .side p{margin:0 0 6px}
+.hero .side strong{color:var(--ink);font-weight:500}
+.fig{position:relative;height:clamp(220px,30vw,340px);margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Dr. Bartosz Michał Radomski</h1>
+        <p class="lede">I am a philosopher of cognitive science. I work on what it means for a living or artificial system to be <em>adaptive</em>, and on how enactivist and free-energy accounts of cognition answer that question differently.</p>
+      </div>
+      <div class="side">
+        <p><strong>Postdoctoral Fellow</strong></p>
+        <p>Chair of Philosophy, Computer Science and Artificial Intelligence, University of Bayreuth</p>
+        <p>Associated Fellow, AI Responsibility Centre</p>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="art"></svg></div>
+    <p class="cap">Boundaries under a gradient. The same pressure, met in different ways: which of these counts as adapting?</p>
+  </div>
+</header>
+
+<style>
+.sec{padding-block:clamp(44px,6vw,80px);border-bottom:1px solid var(--rule)}
+.sec .grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px 56px}
+.sec h2{font-size:clamp(28px,3.4vw,38px)}
+.sec .note{font-size:14px;color:var(--mut);margin-top:12px}
+.prose p{margin:0 0 1em;max-width:40em}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px 32px;margin-top:28px}
+.themes h3{font-size:21px;margin-bottom:6px}
+.themes p{margin:0;font-size:15.5px;color:var(--mut)}
+@media(max-width:760px){.sec .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="research">
+  <div class="wrap grid">
+    <div><h2>Research</h2></div>
+    <div class="prose">
+      <p>“Adaptive” is one of the most used and least examined words in the sciences of mind and in AI. My work asks what the term actually commits us to. In the enactive approach, adaptivity marks the difference between merely persisting and actively regulating one’s own conditions of viability. In free-energy and predictive-processing frameworks, it risks becoming something every system that exists trivially has.</p>
+      <p>I argue that much apparent disagreement here is homonymy: different research traditions use one word for different properties. Pulling them apart matters for theory, and increasingly for AI policy, where “adaptive systems” is also a regulatory category.</p>
+      <div class="themes">
+        <div><h3>Adaptivity and life</h3><p>Enactivism, autopoiesis and sense-making; what adaptivity adds to self-maintenance.</p></div>
+        <div><h3>The free-energy principle</h3><p>Whether FEP explains adaptivity or dissolves it, and what predictive processing does and does not claim.</p></div>
+        <div><h3>Adaptivity in AI</h3><p>Optimisation, reinforcement-learning, biogenic and dynamical senses of “adaptive” in AI research and regulation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px;align-items:start;background:var(--pan);padding:24px;border-radius:4px;margin-bottom:34px}
+.cover{aspect-ratio:2/3;background:var(--acc);border-radius:2px;position:relative;overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.book h3{font-size:24px;margin:4px 0 8px}
+.book p{margin:0 0 6px}
+.kind{font-size:13.5px;color:var(--mut)}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--rule)}
+ol.pubs .st{font-size:14px;color:var(--mut);white-space:nowrap}
+ol.pubs .t{font-family:Spectral,Georgia,serif;font-size:19px;line-height:1.3}
+ol.pubs .d{font-size:15px;color:var(--mut);margin-top:4px}
+@media(max-width:560px){.book{grid-template-columns:minmax(0,96px) minmax(0,1fr);padding:16px;gap:16px}ol.pubs li{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="publications">
+  <div class="wrap grid">
+    <div>
+      <h2>Publications</h2>
+      <p class="note">Also on <a href="https://philpeople.org/profiles/bartosz-michal-radomski">PhilPeople</a> and <a href="https://orcid.org/0000-0003-4107-2425">ORCID</a>.</p>
+    </div>
+    <div>
+      <article class="book">
+        <div class="cover"><svg id="cv" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <div>
+          <p class="kind">Monograph · forthcoming 2027</p>
+          <h3>The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition</h3>
+          <p>A study of adaptivity in enactivist and free-energy models of cognition, based on my doctoral dissertation.</p>
+          <p class="kind">De Gruyter Brill, Epistemic Studies series. ISBN 978-3-11-227752-2</p>
+        </div>
+      </article>
+      <h3 class="sub">Articles</h3>
+      <ol class="pubs">
+        <li><span class="st">Under review</span><div><div class="t">Adaptivity as a Trojan Horse in the Enactive Approach</div><div class="d"><em>Philosophy and the Mind Sciences</em></div></div></li>
+        <li><span class="st">Preprint</span><div><div class="t">Disambiguating Adaptivity in AI Research and Regulation</div><div class="d"><a href="https://doi.org/10.14293/PR2199.004442.v1">doi:10.14293/PR2199.004442.v1</a></div></div></li>
+        <li><span class="st">2025</span><div><div class="t">Giving body to the multitrait framework</div><div class="d">With J. Bruineberg, A. Hölken, H. D. Potter, C. Stankozi and F. Keijzer. <em>Behavioral and Brain Sciences</em> 48, e94. <a href="https://doi.org/10.1017/S0140525X25100678">doi:10.1017/S0140525X25100678</a></div></div></li>
+        <li><span class="st">2024</span><div><div class="t">Forced Friends: Why the Free Energy Principle Is Not the New Hamilton’s Principle</div><div class="d">With K. Dołęga. <em>Entropy</em> 26(9), 797. <a href="https://doi.org/10.3390/e26090797">doi:10.3390/e26090797</a></div></div></li>
+        <li><span class="st">2021</span><div><div class="t">Rethinking the history of peptic ulcer disease and its relevance for network epistemology</div><div class="d">With D. Šešelja and K. Naumann. <em>History and Philosophy of the Life Sciences</em> 43(4), 113. <a href="https://doi.org/10.1007/s40656-021-00466-8">doi:10.1007/s40656-021-00466-8</a></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cards div{background:var(--bg);padding:22px}
+.cards h3{font-size:21px;margin-bottom:8px}
+.cards p{margin:0;font-size:15.5px}
+</style>
+<section class="sec" id="teaching">
+  <div class="wrap grid">
+    <div><h2>Teaching</h2></div>
+    <div>
+      <div class="cards">
+        <div><h3>Courses</h3><p><span class="k">Ruhr University Bochum, master’s level</span>Hans Jonas’ <em>Phenomenon of Life</em>: a contemporary reappraisal (SS 2024)<br>Introduction to Active Inference (SS 2024)<br>Mind, Cognition, and Neuroscience: A Philosophical Introduction (WS 2024/25)<br>Theoretical Issues in the Study of Consciousness and Mind (WS 2024/25)</p></div>
+        <div><h3>E-learning</h3><p>At Bayreuth I coordinate e-learning projects for the University and the Virtual University of Bavaria, including KI-Basiswissen, an AI literacy course on understanding AI and its impact, and an academic writing workshop (PhilWriting).</p></div>
+        <div><h3>Service</h3><p>Organiser of the Bayreuth Early Career Researchers Workshop in Philosophy. Reviewer for <em>Philosophical Psychology</em>, <em>Minds &amp; Machines</em> and the International Society for the Philosophy of the Sciences of the Mind; grant reviewer for the RUB Graduate School.</p></div>
+      </div>
+      <p class="note">Writing for the blog <em>Dialectical Systems: A Forum in Biology, Ecology and Cognitive Science</em>.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sub{font-size:22px;margin:0 0 8px}
+.cards .k{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+ol.talks{list-style:none;margin:0;padding:0;columns:2 22em;column-gap:48px}
+ol.talks li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--rule)}
+ol.talks .tt{font-family:Spectral,Georgia,serif;font-size:17.5px;line-height:1.3}
+ol.talks .v{font-size:14.5px;color:var(--mut);margin-top:3px}
+</style>
+<section class="sec" id="talks">
+  <div class="wrap grid">
+    <div><h2>Talks</h2></div>
+    <ol class="talks" id="talklist"></ol>
+  </div>
+</section>
+
+<style>
+.cvl{list-style:none;margin:0;padding:0}
+.cvl li{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.cvl .y{color:var(--mut);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cvl .w{color:var(--mut);font-size:15px}
+.langs{margin-top:22px;font-size:15.5px}
+@media(max-width:480px){.cvl li{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="cv">
+  <div class="wrap grid">
+    <div>
+      <h2>CV</h2>
+      <p class="note"><a href="cv.pdf">Full CV (PDF)</a></p>
+    </div>
+    <div>
+      <ul class="cvl">
+        <li><span class="y">2026 to now</span><div>Postdoctoral Fellow, University of Bayreuth<div class="w">Chair of Philosophy, Computer Science and Artificial Intelligence (Prof. Lena Kästner)</div></div></li>
+        <li><span class="y">2026 to now</span><div>Associated Fellow, AI Responsibility Centre<div class="w">University of Bayreuth</div></div></li>
+        <li><span class="y">2026</span><div>EPSA Visiting Fellow, Utrecht University<div class="w">Descartes Centre (Prof. Federica Russo)</div></div></li>
+        <li><span class="y">2025</span><div>Associated Postdoc, Research Training Group “Situated Cognition”<div class="w">Ruhr University Bochum (Prof. Albert Newen, Prof. Tobias Schlicht)</div></div></li>
+        <li><span class="y">2024 to 2025</span><div>Wissenschaftlicher Mitarbeiter, Ruhr University Bochum</div></li>
+        <li><span class="y">2024</span><div>PhD in Philosophy, magna cum laude<div class="w">Ruhr University Bochum, RTG “Situated Cognition”. Supervisors: Prof. Tobias Schlicht, Dr Mark Sprevak</div></div></li>
+        <li><span class="y">2019 to 2020</span><div>Scientific Communication and Outreach Manager, ScienceOpen</div></li>
+        <li><span class="y">2019</span><div>M.Sc. in Cognitive Science, Ruhr University Bochum</div></li>
+        <li><span class="y">2017</span><div>MA (Hons) in Philosophy and Economics, First-Class Honours<div class="w">University of Edinburgh</div></div></li>
+      </ul>
+      <p class="langs"><strong>Awards:</strong> NEC International Fellowship, New Europe College, Bucharest (2026, declined) · EPSA Fellowship (2026) · DAAD graduation grant (2019)</p>
+      <p class="langs"><strong>Languages:</strong> Polish (native), English (C2), German (C1), Modern Greek (A2), Spanish (A1); reading knowledge of Ancient Greek.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--acc);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.contact a{color:#fff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px 56px}
+.contact h2{font-size:clamp(28px,3.4vw,38px)}
+.contact p{margin:0 0 10px;max-width:36em}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;margin:18px 0 0}
+.contact dt{opacity:.75}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact .todo{background:rgba(255,255,255,.18)}
+footer{padding-block:24px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer span:first-child{margin-right:auto}
+@media(max-width:760px){.contact .grid{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap grid">
+    <div><h2>Contact</h2></div>
+    <div>
+      <p>I am glad to hear from colleagues working on adaptivity, enactivism, predictive processing or the philosophy of AI, and from students interested in these topics.</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:bartosz.radomski@uni-bayreuth.de">bartosz.radomski@uni-bayreuth.de</a></dd>
+        <dt>Address</dt><dd>Chair of Philosophy, Computer Science and Artificial Intelligence, University of Bayreuth, Universitätsstraße 30, 95447 Bayreuth</dd>
+        <dt>Profiles</dt><dd><a href="https://philpeople.org/profiles/bartosz-michal-radomski">PhilPeople</a> · <a href="https://orcid.org/0000-0003-4107-2425">ORCID</a> · <a href="https://www.zotero.org/bmradomski">Zotero</a> · <a href="https://github.com/BartoszRadomski">GitHub</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bartosz Michał Radomski</span>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </div>
+</footer>
+
+<script>
+{
+  const talks=[
+["The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing","Philosophy of Science Around the World, online","Nov 2025"],
+["The Concept of Adaptivity: A Missing Piece in Cognitive Science?","3rd Annual Web Conference, ISPSM","Oct 2025"],
+["Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and (Artificial) Intelligence","1st Basic Principles of Cognition Conference","Oct 2025"],
+["Adaptivity as a Trojan Horse of Enactivism","GAP.12, Düsseldorf","Sep 2025"],
+["The Concept of Adaptivity: A Missing Piece in Cognitive Science?","ESPP 2025, Warsaw","Sep 2025"],
+["The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing","EPSA25, Groningen","Aug 2025"],
+["Emergent Meta-Cognition in Language Models: Unpacking the Origins of Machine ‘Aha!’ Moments","ASSC 28, Heraklion (poster, with Jakub Fil)","Jul 2025"],
+["Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and Intelligence","IOCPh2025, online","Jun 2025"],
+["Help! My LLM Is Self-Adapting! Epistemic Risks in Delegating to Adaptive AI","XVII Cracow Methodological Conference","May 2025"],
+["Adaptivity as a Philosophical Problem from the Enactive and Free-Energy Perspectives","GAP.11 satellite workshop, Berlin","Sep 2022"],
+["The Free Energy Principle Should Not Be Compared to Hamilton’s Principle","GAP.11, Berlin","Sep 2022"],
+["The free energy principle is not an enactivist’s friend","ECR Workshop in Philosophy of Mind and Cognitive Science, online","Jul 2021"],
+["Is the brain really Bayesian?","IACAP, Warsaw","Jun 2018"],
+["Can Predictive Processing unify cognition?","Interdisciplinary College, Günne","Mar 2018"]];
+  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('talklist').innerHTML=talks.map(([t,v,d])=>`<li><div class="tt">${esc(t)}</div><div class="v">${esc(v)} · <span style="white-space:nowrap">${d}</span></div></li>`).join('');
+  const rnd=seed=>()=>((seed=seed*16807%2147483647)-1)/2147483646;
+  const blob=(cx,cy,r,wob,lean,R,n=64)=>{
+    const ph=[R()*6.28,R()*6.28,R()*6.28];let d='';
+    for(let i=0;i<=n;i++){
+      const a=i/n*Math.PI*2;
+      let rr=r*(1+wob*(.5*Math.sin(3*a+ph[0])+.3*Math.sin(5*a+ph[1])+.2*Math.sin(2*a+ph[2])));
+      rr*=1+lean*Math.cos(a);
+      const x=cx+rr*Math.cos(a)*1.12,y=cy+rr*Math.sin(a);
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    return d+'Z';
+  };
+  const art=document.getElementById('art');
+  const draw=()=>{
+    const W=art.clientWidth,H=art.clientHeight;if(!W||!H)return;
+    const R=rnd(7);let s='';
+    for(let y=18;y<H;y+=26){for(let x=14;x<W;x+=34){const l=6+8*(x/W);s+=`<line x1="${x}" y1="${y}" x2="${x+l}" y2="${y}" stroke="var(--rule)" stroke-width="1.2"/>`;}}
+    const n=Math.max(4,Math.min(8,Math.round(W/150)));
+    const r=Math.min(H*.3,W/n*.34),cy=H*.52;
+    for(let i=0;i<n;i++){
+      const cx=W*(i+.5)/n,t=i/(n-1);
+      const adaptive=i===n-2;
+      const col=adaptive?'var(--acc)':'var(--ink)';
+      for(let k=0;k<(adaptive?5:3);k++){
+        s+=`<path d="${blob(cx,cy,r*(1-k*.17),.05+.1*t,(adaptive?.16:.05*t)*(1-k*.2),R)}" fill="none" stroke="${col}" stroke-width="${k?1:1.6}" opacity="${k?.55:1}"/>`;
+      }
+      s+=`<circle cx="${(cx+(adaptive?r*.25:0)).toFixed(1)}" cy="${cy}" r="${adaptive?4:3}" fill="${col}"/>`;
+    }
+    art.innerHTML=s;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(art);
+  const cv=document.getElementById('cv');
+  if(cv){const R=rnd(3);let s='';for(let k=0;k<6;k++)s+=`<path d="${blob(50,92,30-k*4.2,.12,.12,R)}" fill="none" stroke="#fff" stroke-width="${k?.6:1.2}" opacity="${k?.6:1}"/>`;cv.innerHTML=s;}
+}
+</script>
+</body>
+</html>
