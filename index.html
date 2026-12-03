@@ -179,7 +179,22 @@ ol.talks .v{font-size:14.5px;color:var(--mut);margin-top:3px}
 <section class="sec" id="talks">
   <div class="wrap grid">
     <div><h2>Talks</h2></div>
-    <ol class="talks" id="talklist"></ol>
+    <ol class="talks">
+      <li><div class="tt">The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing</div><div class="v">Philosophy of Science Around the World, online · <span style="white-space:nowrap">Nov 2025</span></div></li>
+      <li><div class="tt">The Concept of Adaptivity: A Missing Piece in Cognitive Science?</div><div class="v">3rd Annual Web Conference, ISPSM · <span style="white-space:nowrap">Oct 2025</span></div></li>
+      <li><div class="tt">Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and (Artificial) Intelligence</div><div class="v">1st Basic Principles of Cognition Conference · <span style="white-space:nowrap">Oct 2025</span></div></li>
+      <li><div class="tt">Adaptivity as a Trojan Horse of Enactivism</div><div class="v">GAP.12, Düsseldorf · <span style="white-space:nowrap">Sep 2025</span></div></li>
+      <li><div class="tt">The Concept of Adaptivity: A Missing Piece in Cognitive Science?</div><div class="v">ESPP 2025, Warsaw · <span style="white-space:nowrap">Sep 2025</span></div></li>
+      <li><div class="tt">The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing</div><div class="v">EPSA25, Groningen · <span style="white-space:nowrap">Aug 2025</span></div></li>
+      <li><div class="tt">Emergent Meta-Cognition in Language Models: Unpacking the Origins of Machine ‘Aha!’ Moments</div><div class="v">ASSC 28, Heraklion (poster, with Jakub Fil) · <span style="white-space:nowrap">Jul 2025</span></div></li>
+      <li><div class="tt">Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and Intelligence</div><div class="v">IOCPh2025, online · <span style="white-space:nowrap">Jun 2025</span></div></li>
+      <li><div class="tt">Help! My LLM Is Self-Adapting! Epistemic Risks in Delegating to Adaptive AI</div><div class="v">XVII Cracow Methodological Conference · <span style="white-space:nowrap">May 2025</span></div></li>
+      <li><div class="tt">Adaptivity as a Philosophical Problem from the Enactive and Free-Energy Perspectives</div><div class="v">GAP.11 satellite workshop, Berlin · <span style="white-space:nowrap">Sep 2022</span></div></li>
+      <li><div class="tt">The Free Energy Principle Should Not Be Compared to Hamilton’s Principle</div><div class="v">GAP.11, Berlin · <span style="white-space:nowrap">Sep 2022</span></div></li>
+      <li><div class="tt">The free energy principle is not an enactivist’s friend</div><div class="v">ECR Workshop in Philosophy of Mind and Cognitive Science, online · <span style="white-space:nowrap">Jul 2021</span></div></li>
+      <li><div class="tt">Is the brain really Bayesian?</div><div class="v">IACAP, Warsaw · <span style="white-space:nowrap">Jun 2018</span></div></li>
+      <li><div class="tt">Can Predictive Processing unify cognition?</div><div class="v">Interdisciplinary College, Günne · <span style="white-space:nowrap">Mar 2018</span></div></li>
+    </ol>
   </div>
 </section>
 
@@ -253,23 +268,6 @@ footer span:first-child{margin-right:auto}
 
 <script>
 {
-  const talks=[
-["The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing","Philosophy of Science Around the World, online","Nov 2025"],
-["The Concept of Adaptivity: A Missing Piece in Cognitive Science?","3rd Annual Web Conference, ISPSM","Oct 2025"],
-["Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and (Artificial) Intelligence","1st Basic Principles of Cognition Conference","Oct 2025"],
-["Adaptivity as a Trojan Horse of Enactivism","GAP.12, Düsseldorf","Sep 2025"],
-["The Concept of Adaptivity: A Missing Piece in Cognitive Science?","ESPP 2025, Warsaw","Sep 2025"],
-["The Free-Energy Principle: A Degenerating Research Programme Worth Pursuing","EPSA25, Groningen","Aug 2025"],
-["Emergent Meta-Cognition in Language Models: Unpacking the Origins of Machine ‘Aha!’ Moments","ASSC 28, Heraklion (poster, with Jakub Fil)","Jul 2025"],
-["Three Puzzles of Adaptivity: A Lens to Understand Definitions of Life, Cognition, and Intelligence","IOCPh2025, online","Jun 2025"],
-["Help! My LLM Is Self-Adapting! Epistemic Risks in Delegating to Adaptive AI","XVII Cracow Methodological Conference","May 2025"],
-["Adaptivity as a Philosophical Problem from the Enactive and Free-Energy Perspectives","GAP.11 satellite workshop, Berlin","Sep 2022"],
-["The Free Energy Principle Should Not Be Compared to Hamilton’s Principle","GAP.11, Berlin","Sep 2022"],
-["The free energy principle is not an enactivist’s friend","ECR Workshop in Philosophy of Mind and Cognitive Science, online","Jul 2021"],
-["Is the brain really Bayesian?","IACAP, Warsaw","Jun 2018"],
-["Can Predictive Processing unify cognition?","Interdisciplinary College, Günne","Mar 2018"]];
-  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('talklist').innerHTML=talks.map(([t,v,d])=>`<li><div class="tt">${esc(t)}</div><div class="v">${esc(v)} · <span style="white-space:nowrap">${d}</span></div></li>`).join('');
   const rnd=seed=>()=>((seed=seed*16807%2147483647)-1)/2147483646;
   const blob=(cx,cy,r,wob,lean,R,n=64)=>{
     const ph=[R()*6.28,R()*6.28,R()*6.28];let d='';
