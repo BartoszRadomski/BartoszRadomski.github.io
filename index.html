@@ -108,8 +108,8 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 
 <style>
 .book{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:24px;align-items:start;background:var(--pan);padding:24px;border-radius:4px;margin-bottom:34px}
-.cover{aspect-ratio:2/3;background:var(--acc);border-radius:2px;position:relative;overflow:hidden}
-.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover{display:block;aspect-ratio:2/3;border-radius:2px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .book h3{font-size:24px;margin:4px 0 8px}
 .book p{margin:0 0 6px}
 .kind{font-size:13.5px;color:var(--mut)}
@@ -128,12 +128,12 @@ ol.pubs .d{font-size:15px;color:var(--mut);margin-top:4px}
     </div>
     <div>
       <article class="book">
-        <div class="cover"><svg id="cv" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <a class="cover" href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages"><img src="book-cover.jpg" alt="Cover of The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition" width="480" height="720"></a>
         <div>
           <p class="kind">Monograph · forthcoming 2027</p>
-          <h3>The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition</h3>
+          <h3><a href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages" style="color:inherit;text-decoration:none">The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition</a></h3>
           <p>A study of adaptivity in enactivist and free-energy models of cognition, based on my doctoral dissertation.</p>
-          <p class="kind">De Gruyter Brill, Epistemic Studies series. ISBN 978-3-11-227752-2</p>
+          <p class="kind">De Gruyter Brill, Epistemic Studies series. ISBN 978-3-11-227752-2 · <a href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages">Publisher page</a></p>
         </div>
       </article>
       <h3 class="sub">Articles</h3>
@@ -299,8 +299,6 @@ footer span:first-child{margin-right:auto}
     art.innerHTML=s;
   };
   const ro=new ResizeObserver(draw);ro.observe(art);
-  const cv=document.getElementById('cv');
-  if(cv){const R=rnd(3);let s='';for(let k=0;k<6;k++)s+=`<path d="${blob(50,92,30-k*4.2,.12,.12,R)}" fill="none" stroke="#fff" stroke-width="${k?.6:1.2}" opacity="${k?.6:1}"/>`;cv.innerHTML=s;}
 }
 </script>
 </body>
