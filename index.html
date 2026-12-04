@@ -69,6 +69,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 .pics .frame img{height:min(250px,19vw)}
 .ctx{max-width:42em;margin:clamp(24px,3vw,36px) auto 0;font-size:16px;text-align:center}
 .close{font-family:Spectral,Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;text-align:center;margin:18px auto 0;max-width:24em;color:var(--acc)}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
 @media(max-width:700px){.pics{gap:16px 12px}.pics figure{flex:0 0 calc(50% - 6px)}.pics .frame img{height:min(200px,44vw)}.ctx,.galh,.close{text-align:left}}
 @media(max-width:760px){.hero .side{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
 </style>
@@ -183,19 +184,20 @@ ol.pubs .d{font-size:15px;color:var(--mut);margin-top:4px}
 </section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .cards div{background:var(--bg);padding:22px}
 .cards h3{font-size:21px;margin-bottom:8px}
 .cards p{margin:0;font-size:15.5px}
 </style>
 <section class="sec" id="teaching">
   <div class="wrap grid">
-    <div><h2>Teaching</h2></div>
+    <div><h2>Teaching and service</h2></div>
     <div>
       <div class="cards">
         <div><h3>Courses</h3><p><span class="k">Ruhr University Bochum, master’s level</span>Hans Jonas’ <em>Phenomenon of Life</em>: a contemporary reappraisal (SS 2024)<br>Introduction to Active Inference (SS 2024)<br>Mind, Cognition, and Neuroscience: A Philosophical Introduction (WS 2024/25)<br>Theoretical Issues in the Study of Consciousness and Mind (WS 2024/25)</p></div>
         <div><h3>E-learning</h3><p>At Bayreuth I coordinate e-learning projects for the University and the Virtual University of Bavaria, including KI-Basiswissen, an AI literacy course on understanding AI and its impact, and an academic writing workshop (PhilWriting).</p></div>
         <div><h3>Service</h3><p>Organiser of the Bayreuth Early Career Researchers Workshop in Philosophy. Reviewer for <em>Philosophical Psychology</em>, <em>Minds &amp; Machines</em> and the International Society for the Philosophy of the Sciences of the Mind; grant reviewer for the RUB Graduate School.</p></div>
+        <div><h3>Philosophy of AI</h3><p>As Associated Fellow of the AI Responsibility Centre (ARC) at Bayreuth, I develop conceptual tools for regulatory agencies to use, for example on what the EU AI Act’s “adaptiveness after deployment” should mean.</p></div>
       </div>
       <p class="note">Writing for the blog <em>Dialectical Systems: A Forum in Biology, Ecology and Cognitive Science</em>.</p>
     </div>
@@ -205,7 +207,7 @@ ol.pubs .d{font-size:15px;color:var(--mut);margin-top:4px}
 <style>
 .sub{font-size:22px;margin:0 0 8px}
 .cards .k{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
-ol.talks{list-style:none;margin:0;padding:0;columns:2 22em;column-gap:48px}
+ol.talks{list-style:none;margin:0;padding:0;max-width:46em}
 ol.talks li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--rule)}
 ol.talks .tt{font-family:Spectral,Georgia,serif;font-size:17.5px;line-height:1.3}
 ol.talks .v{font-size:14.5px;color:var(--mut);margin-top:3px}
