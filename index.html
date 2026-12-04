@@ -57,9 +57,12 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 .hero .side{font-size:15px;color:var(--mut);border-left:1px solid var(--rule);padding-left:20px}
 .hero .side p{margin:0 0 6px}
 .hero .side strong{color:var(--ink);font-weight:500}
-.fig{position:relative;height:clamp(220px,30vw,340px);margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.pair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px,4vw,56px);margin-top:clamp(32px,5vw,56px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--rule)}
+.pair figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.frame{background:#fff;padding:clamp(6px,1vw,12px);border:clamp(4px,.6vw,7px) solid #c8a2c8;box-shadow:0 0 0 clamp(4px,.6vw,7px) #fff,0 0 0 calc(clamp(4px,.6vw,7px) + 1px) var(--rule),0 6px 18px rgba(20,17,15,.12);margin:clamp(4px,.6vw,7px)}
+.frame img{display:block;height:min(330px,36vw);width:auto}
+.pair figcaption{font-size:13.5px;color:var(--mut);margin-top:16px;text-align:center;max-width:22em}
+@media(max-width:560px){.pair{gap:12px}.pair figcaption{font-size:13px}}
 @media(max-width:760px){.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
 </style>
 <header class="hero" id="top">
@@ -75,8 +78,16 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
         <p>Associated Fellow, AI Responsibility Centre</p>
       </div>
     </div>
-    <div class="fig" aria-hidden="true"><svg id="art"></svg></div>
-    <p class="cap">Boundaries under a gradient. The same pressure, met in different ways: which of these counts as adapting?</p>
+    <div class="pair">
+      <figure>
+        <div class="frame"><img src="ecoli.gif" alt="Animation: E. coli bacteria swimming towards a sugar crystal" width="360" height="360"></div>
+        <figcaption><i>E. coli</i> swimming towards a sugar crystal</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="primordial-chaos.jpg" alt="Hilma af Klint, Group I, No. 7, Primordial Chaos: a yellow and green disc on a blue ground" width="571" height="800"></div>
+        <figcaption>Hilma af Klint, <i>Group I, No. 7, Primordial Chaos</i> (1906–07)</figcaption>
+      </figure>
+    </div>
   </div>
 </header>
 
@@ -128,7 +139,7 @@ ol.pubs .d{font-size:15px;color:var(--mut);margin-top:4px}
     </div>
     <div>
       <article class="book">
-        <a class="cover" href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages"><img src="book-cover.jpg" alt="Cover of The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition" width="480" height="720"></a>
+        <a class="cover" href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages"><img src="book-cover.jpg" alt="Cover of The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition" width="478" height="720"></a>
         <div>
           <p class="kind">Monograph · forthcoming 2027</p>
           <h3><a href="https://www.degruyterbrill.com/document/cover/isbn/9783112277522/product_pages" style="color:inherit;text-decoration:none">The Role of Adaptivity in Enactivist and Free-Energy Models of Cognition</a></h3>
@@ -266,40 +277,5 @@ footer span:first-child{margin-right:auto}
   </div>
 </footer>
 
-<script>
-{
-  const rnd=seed=>()=>((seed=seed*16807%2147483647)-1)/2147483646;
-  const blob=(cx,cy,r,wob,lean,R,n=64)=>{
-    const ph=[R()*6.28,R()*6.28,R()*6.28];let d='';
-    for(let i=0;i<=n;i++){
-      const a=i/n*Math.PI*2;
-      let rr=r*(1+wob*(.5*Math.sin(3*a+ph[0])+.3*Math.sin(5*a+ph[1])+.2*Math.sin(2*a+ph[2])));
-      rr*=1+lean*Math.cos(a);
-      const x=cx+rr*Math.cos(a)*1.12,y=cy+rr*Math.sin(a);
-      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-    }
-    return d+'Z';
-  };
-  const art=document.getElementById('art');
-  const draw=()=>{
-    const W=art.clientWidth,H=art.clientHeight;if(!W||!H)return;
-    const R=rnd(7);let s='';
-    for(let y=18;y<H;y+=26){for(let x=14;x<W;x+=34){const l=6+8*(x/W);s+=`<line x1="${x}" y1="${y}" x2="${x+l}" y2="${y}" stroke="var(--rule)" stroke-width="1.2"/>`;}}
-    const n=Math.max(4,Math.min(8,Math.round(W/150)));
-    const r=Math.min(H*.3,W/n*.34),cy=H*.52;
-    for(let i=0;i<n;i++){
-      const cx=W*(i+.5)/n,t=i/(n-1);
-      const adaptive=i===n-2;
-      const col=adaptive?'var(--acc)':'var(--ink)';
-      for(let k=0;k<(adaptive?5:3);k++){
-        s+=`<path d="${blob(cx,cy,r*(1-k*.17),.05+.1*t,(adaptive?.16:.05*t)*(1-k*.2),R)}" fill="none" stroke="${col}" stroke-width="${k?1:1.6}" opacity="${k?.55:1}"/>`;
-      }
-      s+=`<circle cx="${(cx+(adaptive?r*.25:0)).toFixed(1)}" cy="${cy}" r="${adaptive?4:3}" fill="${col}"/>`;
-    }
-    art.innerHTML=s;
-  };
-  const ro=new ResizeObserver(draw);ro.observe(art);
-}
-</script>
 </body>
 </html>
