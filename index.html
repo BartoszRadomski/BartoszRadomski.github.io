@@ -57,6 +57,8 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 .hero .side{font-size:15px;color:var(--mut);border-left:1px solid var(--rule);padding-left:20px}
 .hero .side p{margin:0 0 6px}
 .hero .side strong{color:var(--ink);font-weight:500}
+.hero .side{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:0 20px;align-items:end}
+.hero .photo{display:block;width:100%;height:auto;border-radius:3px}
 .pics figure{margin:0;display:flex;flex-direction:column;align-items:center}
 .frame{background:#fff;padding:clamp(3px,.45vw,6px);border:clamp(4px,.55vw,7px) solid #5b2a86;box-shadow:0 0 0 clamp(2px,.3vw,3px) #fff,0 0 0 calc(clamp(2px,.3vw,3px) + 1px) var(--rule),0 6px 18px rgba(20,17,15,.14);margin:clamp(3px,.4vw,4px)}
 .frame img{display:block;width:auto}
@@ -68,7 +70,7 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 .ctx{max-width:42em;margin:clamp(24px,3vw,36px) auto 0;font-size:16px;text-align:center}
 .close{font-family:Spectral,Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.2;text-align:center;margin:18px auto 0;max-width:24em;color:var(--acc)}
 @media(max-width:700px){.pics{gap:16px 12px}.pics figure{flex:0 0 calc(50% - 6px)}.pics .frame img{height:min(200px,44vw)}.ctx,.galh,.close{text-align:left}}
-@media(max-width:760px){.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
+@media(max-width:760px){.hero .side{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
 </style>
 <header class="hero" id="top">
   <div class="wrap">
@@ -78,9 +80,12 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
         <p class="lede">I am a philosopher of cognitive science. I work on what it means for a living or artificial system to be <em>adaptive</em>, and on how enactivist and free-energy accounts of cognition answer that question differently.</p>
       </div>
       <div class="side">
-        <p><strong>Postdoctoral Fellow</strong></p>
-        <p>Chair of Philosophy, Computer Science and Artificial Intelligence, University of Bayreuth</p>
-        <p>Associated Fellow, AI Responsibility Centre</p>
+        <img class="photo" src="portrait.jpg" alt="Portrait of Bartosz Michał Radomski" width="640" height="800">
+        <div>
+          <p><strong>Postdoctoral Fellow</strong></p>
+          <p>Chair of Philosophy, Computer Science and Artificial Intelligence, University of Bayreuth</p>
+          <p>Associated Fellow, AI Responsibility Centre</p>
+        </div>
       </div>
     </div>
     <div class="gal">
