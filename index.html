@@ -57,12 +57,13 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
 .hero .side{font-size:15px;color:var(--mut);border-left:1px solid var(--rule);padding-left:20px}
 .hero .side p{margin:0 0 6px}
 .hero .side strong{color:var(--ink);font-weight:500}
-.pair{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px,4vw,56px);margin-top:clamp(32px,5vw,56px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--rule)}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(20px,4vw,56px);margin-top:clamp(32px,5vw,56px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--rule)}
 .pair figure{margin:0;display:flex;flex-direction:column;align-items:center}
-.frame{background:#fff;padding:clamp(6px,1vw,12px);border:clamp(4px,.6vw,7px) solid #c8a2c8;box-shadow:0 0 0 clamp(4px,.6vw,7px) #fff,0 0 0 calc(clamp(4px,.6vw,7px) + 1px) var(--rule),0 6px 18px rgba(20,17,15,.12);margin:clamp(4px,.6vw,7px)}
-.frame img{display:block;height:min(330px,36vw);width:auto}
-.pair figcaption{font-size:13.5px;color:var(--mut);margin-top:16px;text-align:center;max-width:22em}
-@media(max-width:560px){.pair{gap:12px}.pair figcaption{font-size:13px}}
+.frame{background:#fff;padding:clamp(3px,.45vw,6px);border:clamp(4px,.55vw,7px) solid #5b2a86;box-shadow:0 0 0 clamp(2px,.3vw,3px) #fff,0 0 0 calc(clamp(2px,.3vw,3px) + 1px) var(--rule),0 6px 18px rgba(20,17,15,.14);margin:clamp(3px,.4vw,4px)}
+.frame img{display:block;height:min(310px,26vw);width:auto}
+.pair figcaption{font-size:13.5px;color:var(--mut);margin-top:14px;text-align:center;width:0;min-width:100%}
+.ctx{max-width:44em;margin:24px auto 0;font-size:15.5px;color:var(--mut);text-align:center}
+@media(max-width:700px){.pair{gap:18px 12px}.frame img{height:min(170px,40vw)}.pair figure:first-child{flex-basis:100%}.pair figcaption{font-size:13px}.ctx{text-align:left}}
 @media(max-width:760px){.hero .top{grid-template-columns:1fr}.hero .side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
 </style>
 <header class="hero" id="top">
@@ -87,7 +88,12 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--acc)}
         <div class="frame"><img src="primordial-chaos.jpg" alt="Hilma af Klint, Group I, No. 7, Primordial Chaos: a yellow and green disc on a blue ground" width="571" height="800"></div>
         <figcaption>Hilma af Klint, <i>Group I, No. 7, Primordial Chaos</i> (1906–07)</figcaption>
       </figure>
+      <figure>
+        <div class="frame"><img src="primordial-chaos-10.jpg" alt="Hilma af Klint, Group I, No. 10, Primordial Chaos: rows of spirals, letters and scribbles on yellow and blue bands" width="750" height="1000"></div>
+        <figcaption>Hilma af Klint, <i>Group I, No. 10, Primordial Chaos</i> (1906)</figcaption>
+      </figure>
     </div>
+    <p class="ctx">The bacteria do what “adaptivity” names: they swim up a sugar gradient. Hilma af Klint’s <i>Primordial Chaos</i> paintings are something else: imagined pseudo-dynamical models of primordial cellular life, full of invented variables, scribbles and pseudo-scientific notation. They look like models of life without being models of anything.</p>
   </div>
 </header>
 
